@@ -161,7 +161,7 @@ function blowCandle() {
 
 // TYPING LETTER
 const letterMessage =
-  "You are one of the most special people in my life. Thank you for all the memories, laughter and happiness. Even when we fight, you will always be an important part of my life. I hope this new year brings you beautiful moments, endless smiles and everything your heart wishes for. Keep shining and keep being yourself. Happy Birthday, Akka! ❤️";
+  "You are one of the most special people in my life. Thank you for all the memories, laughter and happiness. I hope this new year brings you beautiful moments, endless smiles and everything your heart wishes for. Keep shining and keep being yourself. Happy Birthday, Akka! ❤️";
 
 let typingStarted = false;
 
