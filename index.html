@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Surprise for Akka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="floating"></div>
+
+<!-- PASSWORD WITH CUSTOM KEYPAD -->
+<section class="page active" id="lock">
+  <div class="card">
+    <div class="hero-icon">🎀</div>
+    <p class="eyebrow">A PRIVATE LITTLE SURPRISE</p>
+    <h1>Something Magical<br>Is Waiting For You</h1>
+    <p>Only the birthday queen can enter.</p>
+
+    <div class="password-display" id="passwordDisplay">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="keypad">
+      <button onclick="addDigit('1')">1</button>
+      <button onclick="addDigit('2')">2</button>
+      <button onclick="addDigit('3')">3</button>
+      <button onclick="addDigit('4')">4</button>
+      <button onclick="addDigit('5')">5</button>
+      <button onclick="addDigit('6')">6</button>
+      <button onclick="addDigit('7')">7</button>
+      <button onclick="addDigit('8')">8</button>
+      <button onclick="addDigit('9')">9</button>
+      <button onclick="clearPassword()">C</button>
+      <button onclick="addDigit('0')">0</button>
+      <button onclick="deleteDigit()">⌫</button>
+    </div>
+
+    <button class="main-button" onclick="unlock()">Unlock My Surprise ✨</button>
+    <p id="error" class="error"></p>
+  </div>
+</section>
+
+<!-- BUTTERFLY INTRO -->
+<section class="page" id="magic">
+  <div class="card magic-card">
+    <div class="butterfly-scene">
+      <span class="butterfly b1">🦋</span>
+      <span class="butterfly b2">🦋</span>
+      <span class="butterfly b3">🦋</span>
+      <span class="sparkle s1">✨</span>
+      <span class="sparkle s2">✨</span>
+    </div>
+    <h1>A Little Magic For You...</h1>
+    <p>Get ready, Akka. Your surprise is beginning!</p>
+  </div>
+</section>
+
+<!-- BIRTHDAY WELCOME -->
+<section class="page" id="welcome">
+  <div class="card">
+    <p class="eyebrow">A DAY MADE JUST FOR YOU</p>
+    <div class="hero-icon">👑</div>
+    <p class="eyebrow">02 JANUARY 2027</p>
+    <h1 class="birthday-title">HAPPY<br>BIRTHDAY<br><span>AKKA</span></h1>
+    <p>One special day. One special person. Endless love. ❤️</p>
+    <button onclick="showPage('balloons')">Start Your Surprise →</button>
+  </div>
+</section>
+
+<!-- FOUR BALLOONS -->
+<section class="page" id="balloons">
+  <div class="card">
+    <p class="eyebrow">A LITTLE GAME FOR YOU</p>
+    <h1>Pop Your Surprises! 🎈</h1>
+    <p>Tap all four balloons to discover your message.</p>
+
+    <div class="balloon-grid">
+      <button class="balloon pink" onclick="popBalloon(0,this)">
+        <span class="balloon-word">🎈</span>
+      </button>
+      <button class="balloon purple" onclick="popBalloon(1,this)">
+        <span class="balloon-word">🎈</span>
+      </button>
+      <button class="balloon gold" onclick="popBalloon(2,this)">
+        <span class="balloon-word">🎈</span>
+      </button>
+      <button class="balloon blue" onclick="popBalloon(3,this)">
+        <span class="balloon-word">🎈</span>
+      </button>
+    </div>
+
+    <h2 id="balloonMessage">Waiting for your magic taps! 💗</h2>
+    <button id="balloonNext" class="hidden" onclick="showPage('mood')">
+      Continue to the next surprise →
+    </button>
+  </div>
+</section>
+
+<!-- MOOD -->
+<section class="page" id="mood">
+  <div class="card">
+    <p class="eyebrow">BIRTHDAY QUEEN CHECK</p>
+    <h1>What's Your Mood Today? 😜</h1>
+    <div class="moods">
+      <button onclick="chooseMood('Happy')">😊 Happy</button>
+      <button onclick="chooseMood('Angry')">😡 Angry</button>
+      <button onclick="chooseMood('Sleepy')">😴 Sleepy</button>
+      <button onclick="chooseMood('Hungry')">🍕 Hungry</button>
+      <button onclick="chooseMood('Queen')">👑 Queen</button>
+      <button onclick="chooseMood('Crazy')">🤪 Crazy</button>
+    </div>
+    <h2 id="moodText">Choose your birthday mood 💕</h2>
+    <button id="moodNext" class="hidden" onclick="showPage('cake')">
+      Next Surprise →
+    </button>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="page" id="cake">
+  <div class="card">
+    <p class="eyebrow">MAKE A WISH</p>
+    <h1>Your Birthday Cake 🎂</h1>
+    <p>Tap the cake to blow out your candle!</p>
+
+    <div class="cake-area" id="cakeArea" onclick="blowCandle()">
+      <div class="flame" id="flame">🔥</div>
+      <div class="candle"></div>
+      <div class="cake-top"></div>
+      <div class="cake-middle"></div>
+      <div class="cake-base"></div>
+      <div class="plate"></div>
+      <div class="cake-sparkles" id="cakeSparkles">✨ 💖 ✨</div>
+    </div>
+
+    <h2 id="cakeText">Your wish deserves to come true! ✨</h2>
+    <button id="cakeNext" class="hidden" onclick="showPage('gallery')">
+      Continue →
+    </button>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="page" id="gallery">
+  <div class="card">
+    <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+    <h1>Our Beautiful Memories 📸</h1>
+    <div class="gallery">
+      <img src="photo1.jpg" alt="Memory one">
+      <img src="photo2.jpg" alt="Memory two">
+    </div>
+    <p>Every memory with you is special. ❤️</p>
+    <button onclick="showPage('letter')">A Letter For You 💌</button>
+  </div>
+</section>
+
+<!-- TYPING LETTER -->
+<section class="page" id="letter">
+  <div class="card">
+    <p class="eyebrow">FROM MY HEART TO YOU</p>
+    <h1>A Little Letter 💌</h1>
+    <div class="letter">
+      <div class="envelope">💌</div>
+      <h2>Dear Akka,</h2>
+      <p id="typedLetter"></p>
+      <span class="cursor" id="cursor">|</span>
+      <h3 id="letterEnd"></h3>
+    </div>
+    <button onclick="showPage('gift')">Open Your Gift 🎁</button>
+  </div>
+</section>
+
+<!-- GIFT BOX -->
+<section class="page" id="gift">
+  <div class="card">
+    <p class="eyebrow">MADE ESPECIALLY FOR YOU</p>
+    <h1>Your Special Gift 🎁</h1>
+    <p>Tap the gift box to open it!</p>
+
+    <div class="gift-stage">
+      <div class="gift-box" id="giftBox" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-body">
+          <div class="gift-ribbon"></div>
+        </div>
+        <div class="gift-message" id="giftMessage">
+          <span>💗</span>
+          <strong>Your biggest gift<br>is all my love<br>and memories! ❤️</strong>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="giftText">Something special is waiting...</h2>
+    <button id="giftNext" class="hidden" onclick="showPage('feedback')">
+      One Last Question →
+    </button>
+  </div>
+</section>
+
+<!-- FEEDBACK BEFORE QR -->
+<section class="page" id="feedback">
+  <div class="card">
+    <div class="hero-icon">🥹</div>
+    <p class="eyebrow">BE HONEST, AKKA!</p>
+    <h1>How Was Your Surprise?</h1>
+    <p>I made this little world just for you. Did you like it?</p>
+
+    <div class="feedback-buttons">
+      <button onclick="answer('Loved it! ❤️')">😍 Loved it!</button>
+      <button onclick="answer('So cute! 🥰')">🥰 So cute!</button>
+      <button onclick="answer('Best surprise ever! 💗')">💗 Best surprise ever!</button>
+    </div>
+
+    <h2 id="answerText"></h2>
+    <button id="qrNext" class="hidden" onclick="showPage('qr')">
+      See the Final Surprise 💝
+    </button>
+  </div>
+</section>
+
+<!-- QR -->
+<section class="page" id="qr">
+  <div class="card">
+    <p class="eyebrow">THE FINAL SURPRISE</p>
+    <div class="hero-icon">💰</div>
+    <h1>One Last Request! 😂</h1>
+    <h2>My Return Gift Is Pending, Akka!</h2>
+    <p>Here's my little return-gift fund QR. Just kidding... your happiness is the real gift! ❤️</p>
+    <div class="qr-frame">
+      <img src="qr.png" alt="Payment QR code">
+    </div>
+    <p class="small">A little joke, a lot of birthday love! 💕</p>
+    <button onclick="celebrate()">Celebrate Again 🎉</button>
+    <h2 id="finalText"></h2>
+  </div>
+</section>
+
+<button id="musicButton" onclick="toggleMusic()">🎵 Music ON</button>
+
+<script src="script.js"></script>
+</body>
+</html>
